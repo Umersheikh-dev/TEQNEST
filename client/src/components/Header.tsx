@@ -6,6 +6,7 @@ import { useCart } from "@/lib/cartContext";
 import logoImg from "@assets/Screenshot_20251031_205515_1764169361852.jpg";
 
 const navItems = [
+  { label: "Home", href: "/" },
   { label: "AirPods", href: "/category/airpods" },
   { label: "SmartWatches", href: "/category/smartwatches" },
   { label: "Speakers", href: "/category/speakers" },
