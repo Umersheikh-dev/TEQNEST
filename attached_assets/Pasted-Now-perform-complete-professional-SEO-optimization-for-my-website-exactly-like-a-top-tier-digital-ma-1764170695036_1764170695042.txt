@@ -1,0 +1,62 @@
+Now perform complete professional SEO optimization for my website exactly like a top-tier digital marketing agency.
+
+Goal: My website should rank higher than Dynamite Accessories on Google for all relevant keywords.
+
+Your tasks:
+
+1. **Keyword Research**
+   - Find the highest-search-volume, lowest-competition keywords based on my niche (accessories, fashion accessories, jewelry, mobile accessories, trendy accessories, etc.).
+   - Use short-tail + long-tail keywords.
+   - Add LSI and semantic keywords that Google loves.
+   - Create a keyword list and integrate them naturally across the site.
+
+2. **On-Page SEO**
+   - Optimize all page titles (H1, H2, H3).
+   - Write SEO-optimized meta titles and meta descriptions for every page.
+   - Add ALT text to all images with keyword-rich descriptions.
+   - Fix internal linking structure.
+   - Add breadcrumb navigation.
+   - Optimize product descriptions for SEO.
+   - Ensure URLs are clean, short, keyword-based.
+
+3. **Technical SEO**
+   - Add full schema markup (JSON-LD) for:
+       - Website
+       - Organization
+       - Products
+       - Breadcrumbs
+       - LocalBusiness (if applicable)
+   - Improve page load speed.
+   - Compress images automatically.
+   - Enable lazy-loading.
+   - Optimize Core Web Vitals.
+   - Ensure mobile-first indexing compatibility.
+
+4. **Content SEO**
+   - Add keyword-rich product descriptions.
+   - Add SEO-friendly headings and subheadings.
+   - Create a “Blog” section (3–5 starter blog posts related to accessories trends, styling tips, etc.) with:
+       - SEO keywords
+       - Engaging titles
+       - Proper structure (H1/H2/H3)
+   - Add FAQ page using question-based keywords.
+
+5. **Off-Page SEO Recommendations**
+   - Suggest backlink strategies.
+   - Suggest social media integration.
+   - Suggest influencer collaboration ideas.
+
+6. **Competitor SEO Strategy**
+   - Analyze Dynamite Accessories and identify their SEO weaknesses.
+   - Tell me what keywords they rank for.
+   - Create a strategy so my website surpasses them.
+
+7. **Deliverables**
+   - Updated code with SEO metadata included.
+   - Full SEO keyword list.
+   - Meta titles & descriptions for each page.
+   - Schema markup embedded in the site.
+   - Optimized URL structure.
+   - Improved internal linking.
+
+Do not change the design or structure of the website—only apply SEO upgrades.
