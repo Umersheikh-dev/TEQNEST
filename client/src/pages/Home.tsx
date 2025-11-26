@@ -5,6 +5,16 @@ import CategoryCard from "@/components/CategoryCard";
 import WhyShopSection from "@/components/WhyShopSection";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { 
+  Headphones, 
+  Watch, 
+  Speaker, 
+  Smartphone, 
+  Zap, 
+  Wind, 
+  Battery, 
+  Airpods 
+} from "lucide-react";
 
 import smartwatchImg from "@assets/generated_images/premium_smartwatch_product_photo.png";
 import airpodsImg from "@assets/generated_images/wireless_earbuds_product.png";
@@ -12,12 +22,6 @@ import phoneCaseImg from "@assets/generated_images/premium_phone_case.png";
 import speakerImg from "@assets/generated_images/bluetooth_speaker_product.png";
 import headphonesImg from "@assets/generated_images/wireless_headphones_product.png";
 
-import airpodsIcon from "@assets/generated_images/airpods_category_icon.png";
-import smartwatchIcon from "@assets/generated_images/smartwatch_category_icon.png";
-import speakerIcon from "@assets/generated_images/speaker_category_icon.png";
-import phoneCaseIcon from "@assets/generated_images/phone_case_category_icon.png";
-
-//todo: remove mock functionality - featured products data
 const featuredProducts = [
   {
     id: "1",
@@ -65,7 +69,6 @@ const featuredProducts = [
   }
 ];
 
-//todo: remove mock functionality - trending products data
 const trendingProducts = [
   {
     id: "5",
@@ -113,16 +116,15 @@ const trendingProducts = [
   }
 ];
 
-//todo: remove mock functionality - categories data
 const categories = [
-  { id: "airpods", name: "AirPods", image: airpodsIcon, href: "#airpods" },
-  { id: "smartwatches", name: "SmartWatches", image: smartwatchIcon, href: "#smartwatches" },
-  { id: "speakers", name: "Speakers", image: speakerIcon, href: "#speakers" },
-  { id: "phone-covers", name: "Phone Covers", image: phoneCaseIcon, href: "#phone-covers" },
-  { id: "headphones", name: "HeadPhones", image: headphonesImg, href: "#headphones" },
-  { id: "chargers", name: "Chargers", image: speakerIcon, href: "#chargers" },
-  { id: "cooling-fans", name: "Cooling Fans", image: phoneCaseIcon, href: "#cooling-fans" },
-  { id: "power-banks", name: "Power Banks", image: smartwatchIcon, href: "#power-banks" }
+  { id: "airpods", name: "AirPods", icon: Airpods, href: "#airpods" },
+  { id: "smartwatches", name: "SmartWatches", icon: Watch, href: "#smartwatches" },
+  { id: "speakers", name: "Speakers", icon: Speaker, href: "#speakers" },
+  { id: "phone-covers", name: "Phone Covers", icon: Smartphone, href: "#phone-covers" },
+  { id: "headphones", name: "HeadPhones", icon: Headphones, href: "#headphones" },
+  { id: "chargers", name: "Chargers", icon: Zap, href: "#chargers" },
+  { id: "cooling-fans", name: "Cooling Fans", icon: Wind, href: "#cooling-fans" },
+  { id: "power-banks", name: "Power Banks", icon: Battery, href: "#power-banks" }
 ];
 
 export default function Home() {
@@ -147,9 +149,21 @@ export default function Home() {
               Shop by Category
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-6">
-              {categories.map((category) => (
-                <CategoryCard key={category.id} {...category} />
-              ))}
+              {categories.map((category) => {
+                const Icon = category.icon;
+                return (
+                  <a key={category.id} href={category.href} data-testid={`link-category-${category.id}`}>
+                    <div className="group overflow-hidden hover-elevate active-elevate-2 transition-all duration-300 cursor-pointer rounded-md border border-cyan-500/20 bg-[#0d2847] p-6 flex flex-col items-center justify-center min-h-[180px]">
+                      <div className="mb-4 p-4 rounded-lg bg-cyan-500/10 group-hover:bg-cyan-500/20 transition-colors">
+                        <Icon className="h-8 w-8 text-cyan-400" data-testid={`icon-${category.id}`} />
+                      </div>
+                      <h3 className="font-semibold text-lg text-center text-white" data-testid={`text-category-${category.id}`}>
+                        {category.name}
+                      </h3>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -186,7 +200,7 @@ export default function Home() {
                 >
                   <img
                     src={img}
-                    alt={`Promotional banner ${idx + 1}`}
+                    alt={`Promotional banner for premium mobile accessories ${idx + 1}`}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </a>
