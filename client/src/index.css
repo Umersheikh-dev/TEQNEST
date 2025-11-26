@@ -286,18 +286,29 @@
     inset: -1px;
   }
 
-  /* Announcement Bar Scrolling Animation */
-  .announcement-scroll {
-    display: inline-block;
-    animation: scroll-left 20s linear infinite;
+  /* Marquee/Ticker Animation */
+  .marquee-container {
+    overflow: hidden;
+    width: 100%;
   }
 
-  @keyframes scroll-left {
+  .marquee-content {
+    display: flex;
+    gap: 2rem;
+    animation: marquee-scroll 45s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-text {
+    flex-shrink: 0;
+  }
+
+  @keyframes marquee-scroll {
     0% {
-      transform: translateX(100%);
+      transform: translateX(0);
     }
     100% {
-      transform: translateX(-100%);
+      transform: translateX(-50%);
     }
   }
 }
