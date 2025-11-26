@@ -1,11 +1,11 @@
 export default function AnnouncementBar() {
   const textContent = (
     <>
-      Pakistan No. 1 Tech Store | Offer: First Check Your Products Then Dispatch Your Order (Trust Policy) | Free Shipping on{" "}
+      Pakistan No. 1 Tech Store | Offer: First Check Your Products Then Dispatch Your Order (Trust Policy) | FREE SHIPPING on{" "}
       <span className="font-bold text-yellow-300" data-testid="free-shipping-amount">
-        RS5999
+        RS 5999
       </span>
-      {" "}Shopping
+      {" "}SHOPING
     </>
   );
 
