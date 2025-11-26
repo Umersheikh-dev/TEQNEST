@@ -294,13 +294,16 @@
 
   .marquee-content {
     display: flex;
-    gap: 2rem;
+    gap: 3rem;
     animation: marquee-scroll 30s linear infinite;
     white-space: nowrap;
+    width: fit-content;
   }
 
   .marquee-text {
     flex-shrink: 0;
+    display: inline-block;
+    padding-right: 1rem;
   }
 
   @keyframes marquee-scroll {
