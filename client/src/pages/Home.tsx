@@ -140,7 +140,16 @@ export default function Home() {
         <section className="py-12 container mx-auto px-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {featuredProducts.map((product) => (
-              <ProductCard key={product.id} {...product} />
+              <ProductCard 
+                key={product.id} 
+                {...product}
+                onAddToCart={() => addToCart({
+                  id: product.id,
+                  title: product.title,
+                  image: product.image,
+                  price: product.currentPrice
+                })}
+              />
             ))}
           </div>
         </section>
@@ -184,7 +193,16 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {trendingProducts.map((product) => (
-                <ProductCard key={product.id} {...product} />
+                <ProductCard 
+                  key={product.id} 
+                  {...product}
+                  onAddToCart={() => addToCart({
+                    id: product.id,
+                    title: product.title,
+                    image: product.image,
+                    price: product.currentPrice
+                  })}
+                />
               ))}
             </div>
           </div>

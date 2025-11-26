@@ -2,6 +2,7 @@ import { Search, ShoppingCart, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
+import { useCart } from "@/lib/cartContext";
 import logoImg from "@assets/Screenshot_20251031_205515_1764169361852.jpg";
 
 const navItems = [
@@ -18,6 +19,7 @@ const navItems = [
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const { items } = useCart();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-[#0a1628]">
@@ -59,9 +61,16 @@ export default function Header() {
               />
             </div>
 
-            <Button variant="ghost" size="icon" className="text-white hover:text-cyan-400" data-testid="button-cart">
-              <ShoppingCart className="h-5 w-5" />
-            </Button>
+            <a href="/cart" className="relative" data-testid="link-cart">
+              <Button variant="ghost" size="icon" className="text-white hover:text-cyan-400" data-testid="button-cart">
+                <ShoppingCart className="h-5 w-5" />
+              </Button>
+              {items.length > 0 && (
+                <span className="absolute -top-1 -right-1 bg-cyan-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center" data-testid="text-cart-count">
+                  {items.length}
+                </span>
+              )}
+            </a>
 
             <Button
               variant="ghost"
