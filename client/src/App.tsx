@@ -5,6 +5,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "./lib/cartContext";
+import AnnouncementBar from "@/components/AnnouncementBar";
 import Home from "@/pages/Home";
 import Cart from "@/pages/Cart";
 import Checkout from "@/pages/Checkout";
@@ -126,6 +127,7 @@ function App() {
       <CartProvider>
         <TooltipProvider>
           <Toaster />
+          {!isAdminRoute && <AnnouncementBar />}
           {isAdminRoute ? (
             admin && !isAdminLoginRoute ? (
               <AdminRouter admin={admin} onLogout={handleLogout} />
