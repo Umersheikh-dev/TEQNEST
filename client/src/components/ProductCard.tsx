@@ -14,6 +14,7 @@ interface ProductCardProps {
   currentPrice: number;
   discount?: number;
   categories?: string[];
+  onAddToCart?: () => void;
 }
 
 export default function ProductCard({
@@ -25,7 +26,8 @@ export default function ProductCard({
   originalPrice,
   currentPrice,
   discount,
-  categories = []
+  categories = [],
+  onAddToCart
 }: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -114,10 +116,10 @@ export default function ProductCard({
 
         <Button
           className="w-full"
-          onClick={() => console.log('Select options for:', id)}
-          data-testid={`button-select-${id}`}
+          onClick={onAddToCart || (() => console.log('Select options for:', id))}
+          data-testid={`button-add-cart-${id}`}
         >
-          Select Options
+          Add to Cart
         </Button>
       </div>
     </Card>

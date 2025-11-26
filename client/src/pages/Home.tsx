@@ -5,6 +5,7 @@ import CategoryCard from "@/components/CategoryCard";
 import WhyShopSection from "@/components/WhyShopSection";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/lib/cartContext";
 import { 
   Headphones, 
   Watch, 
@@ -128,6 +129,7 @@ const categories = [
 ];
 
 export default function Home() {
+  const { addToCart } = useCart();
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
