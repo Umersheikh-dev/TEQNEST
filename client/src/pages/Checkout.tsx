@@ -195,7 +195,7 @@ export default function Checkout() {
                           <p className="text-sm text-gray-400 mt-2">
                             <strong>Account Title:</strong> Muhammad Nadeem<br/>
                             <strong>Mobile Number:</strong> 03456111850<br/>
-                            <strong>Account Number:</strong> 99180113096978
+                            <strong>Note:</strong> Transfer fund and share receipt via WhatsApp
                           </p>
                         </div>
                       </div>
