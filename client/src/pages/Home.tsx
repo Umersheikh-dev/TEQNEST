@@ -141,7 +141,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="py-16 bg-muted/30">
+        <section className="py-16 bg-[#0d2847]/30">
           <div className="container mx-auto px-4">
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-12" data-testid="text-categories-title">
               Shop by Category
@@ -174,14 +174,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="py-12 bg-secondary/30">
+        <section className="py-12 bg-[#0d2847]/30">
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[smartwatchImg, airpodsImg, phoneCaseImg, speakerImg].map((img, idx) => (
                 <a
                   key={idx}
                   href="#"
-                  className="group relative overflow-hidden rounded-md aspect-[3/4] hover-elevate active-elevate-2 transition-all"
+                  className="group relative overflow-hidden rounded-md aspect-[3/4] hover-elevate active-elevate-2 transition-all border border-cyan-500/20"
                   data-testid={`link-promo-${idx}`}
                 >
                   <img
