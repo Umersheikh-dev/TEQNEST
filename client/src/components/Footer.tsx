@@ -1,4 +1,5 @@
-import { Facebook, Instagram, Twitter, MessageCircle, Smartphone } from "lucide-react";
+import { Facebook, Instagram, MessageCircle, Smartphone } from "lucide-react";
+import { SiTiktok } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import logoImg from "@assets/Screenshot_20251031_205515_1764169361852.jpg";
 
@@ -14,6 +15,27 @@ const footerSections = [
   {
     title: "Customer Service",
     links: ["Track Order", "Help Center", "FAQs", "Terms & Conditions"]
+  }
+];
+
+const socialLinks = [
+  {
+    icon: Facebook,
+    href: "https://www.facebook.com/share/1KeNHZc28N/",
+    testid: "button-facebook",
+    label: "Facebook"
+  },
+  {
+    icon: Instagram,
+    href: "https://www.instagram.com/teqnestbyachymiya?igsh=Y3p0Z3JoeWpkeDdm",
+    testid: "button-instagram",
+    label: "Instagram"
+  },
+  {
+    icon: SiTiktok,
+    href: "https://www.tiktok.com/@teqnestbyachymiya?_r=1&_t=ZS-91j1ROHMGDB",
+    testid: "button-tiktok",
+    label: "TikTok"
   }
 ];
 
@@ -34,15 +56,22 @@ export default function Footer() {
               Your trusted source for premium mobile accessories in Pakistan. Quality products at unbeatable prices.
             </p>
             <div className="flex gap-2 mb-4">
-              <Button size="icon" variant="ghost" className="text-gray-400 hover:text-cyan-400" data-testid="button-facebook">
-                <Facebook className="h-4 w-4" />
-              </Button>
-              <Button size="icon" variant="ghost" className="text-gray-400 hover:text-cyan-400" data-testid="button-instagram">
-                <Instagram className="h-4 w-4" />
-              </Button>
-              <Button size="icon" variant="ghost" className="text-gray-400 hover:text-cyan-400" data-testid="button-twitter">
-                <Twitter className="h-4 w-4" />
-              </Button>
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.testid}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={social.label}
+                    data-testid={social.testid}
+                    className="inline-flex items-center justify-center h-9 w-9 rounded hover-elevate active-elevate-2 text-gray-400 hover:text-cyan-400 transition-all duration-200"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                );
+              })}
             </div>
             <div className="space-y-2 text-sm text-gray-400">
               <div className="flex items-center gap-2">
@@ -86,7 +115,7 @@ export default function Footer() {
               width="100%"
               height="200"
               style={{ border: 0 }}
-              allowFullScreen=""
+              allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               data-testid="map-location"
