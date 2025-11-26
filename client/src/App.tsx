@@ -5,6 +5,14 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/Home";
+import Checkout from "@/pages/Checkout";
+import About from "@/pages/info/About";
+import Contact from "@/pages/info/Contact";
+import Policies from "@/pages/info/Policies";
+import TrackOrder from "@/pages/service/TrackOrder";
+import Help from "@/pages/service/Help";
+import FAQ from "@/pages/service/FAQ";
+import CategoryProducts from "@/pages/categories/CategoryProducts";
 import NotFound from "@/pages/not-found";
 import AdminLogin from "@/pages/admin/Login";
 import AdminDashboard from "@/pages/admin/Dashboard";
@@ -40,6 +48,17 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/checkout" component={Checkout} />
+      <Route path="/about" component={About} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/shipping-policy" component={Policies} />
+      <Route path="/return-policy" component={Policies} />
+      <Route path="/privacy-policy" component={Policies} />
+      <Route path="/terms-conditions" component={Policies} />
+      <Route path="/track-order" component={TrackOrder} />
+      <Route path="/help" component={Help} />
+      <Route path="/faqs" component={FAQ} />
+      <Route path="/category/:slug" component={CategoryProducts} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -5,16 +5,14 @@ import { useState } from "react";
 import logoImg from "@assets/Screenshot_20251031_205515_1764169361852.jpg";
 
 const navItems = [
-  "AirPods",
-  "SmartWatches",
-  "Speakers",
-  "Phone Covers",
-  "HeadPhones",
-  "Chargers",
-  "Cooling Fans",
-  "Power Banks",
-  "Tripods",
-  "Microphones"
+  { label: "AirPods", href: "/category/airpods" },
+  { label: "SmartWatches", href: "/category/smartwatches" },
+  { label: "Speakers", href: "/category/speakers" },
+  { label: "Phone Covers", href: "/category/phone-covers" },
+  { label: "HeadPhones", href: "/category/headphones" },
+  { label: "Chargers", href: "/category/chargers" },
+  { label: "Cooling Fans", href: "/category/cooling-fans" },
+  { label: "Power Banks", href: "/category/power-banks" }
 ];
 
 export default function Header() {
@@ -37,12 +35,12 @@ export default function Header() {
             <nav className="hidden lg:flex items-center gap-6" data-testid="nav-desktop">
               {navItems.map((item) => (
                 <a
-                  key={item}
-                  href={`#${item.toLowerCase().replace(/\s+/g, '-')}`}
+                  key={item.label}
+                  href={item.href}
                   className="text-sm text-gray-300 hover:text-cyan-400 transition-colors hover-elevate px-3 py-2 rounded-md"
-                  data-testid={`link-${item.toLowerCase().replace(/\s+/g, '-')}`}
+                  data-testid={`link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                 >
-                  {item}
+                  {item.label}
                 </a>
               ))}
             </nav>
@@ -95,13 +93,13 @@ export default function Header() {
               </div>
               {navItems.map((item) => (
                 <a
-                  key={item}
-                  href={`#${item.toLowerCase().replace(/\s+/g, '-')}`}
+                  key={item.label}
+                  href={item.href}
                   className="px-4 py-2 text-sm text-gray-300 hover:text-cyan-400 hover-elevate rounded-md"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  data-testid={`link-mobile-${item.toLowerCase().replace(/\s+/g, '-')}`}
+                  data-testid={`link-mobile-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                 >
-                  {item}
+                  {item.label}
                 </a>
               ))}
             </div>

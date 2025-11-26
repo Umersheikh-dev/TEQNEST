@@ -6,15 +6,32 @@ import logoImg from "@assets/Screenshot_20251031_205515_1764169361852.jpg";
 const footerSections = [
   {
     title: "Shop",
-    links: ["AirPods", "SmartWatches", "Speakers", "Phone Covers", "Headphones"]
+    links: [
+      { label: "AirPods", href: "/category/airpods" },
+      { label: "SmartWatches", href: "/category/smartwatches" },
+      { label: "Speakers", href: "/category/speakers" },
+      { label: "Phone Covers", href: "/category/phone-covers" },
+      { label: "Headphones", href: "/category/headphones" }
+    ]
   },
   {
     title: "Information",
-    links: ["About Us", "Contact", "Shipping Policy", "Return Policy", "Privacy Policy"]
+    links: [
+      { label: "About Us", href: "/about" },
+      { label: "Contact", href: "/contact" },
+      { label: "Shipping Policy", href: "/shipping-policy" },
+      { label: "Return Policy", href: "/return-policy" },
+      { label: "Privacy Policy", href: "/privacy-policy" }
+    ]
   },
   {
     title: "Customer Service",
-    links: ["Track Order", "Help Center", "FAQs", "Terms & Conditions"]
+    links: [
+      { label: "Track Order", href: "/track-order" },
+      { label: "Help Center", href: "/help" },
+      { label: "FAQs", href: "/faqs" },
+      { label: "Terms & Conditions", href: "/terms-conditions" }
+    ]
   }
 ];
 
@@ -97,11 +114,11 @@ export default function Footer() {
                 {section.links.map((link, linkIdx) => (
                   <li key={linkIdx}>
                     <a
-                      href={`#${link.toLowerCase().replace(/\s+/g, '-')}`}
+                      href={link.href}
                       className="text-sm text-gray-400 hover:text-cyan-400 transition-colors"
-                      data-testid={`link-footer-${link.toLowerCase().replace(/\s+/g, '-')}`}
+                      data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                     >
-                      {link}
+                      {link.label}
                     </a>
                   </li>
                 ))}

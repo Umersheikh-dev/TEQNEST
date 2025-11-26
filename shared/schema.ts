@@ -94,6 +94,9 @@ export type OrderStatus = z.infer<typeof orderStatusEnum>;
 export const paymentStatusEnum = z.enum(["pending", "paid", "failed", "refunded"]);
 export type PaymentStatus = z.infer<typeof paymentStatusEnum>;
 
+export const paymentMethodEnum = z.enum(["cod", "easypaisa", "bank-transfer"]);
+export type PaymentMethod = z.infer<typeof paymentMethodEnum>;
+
 export const orderItemSchema = z.object({
   productId: z.string(),
   productName: z.string(),
@@ -103,6 +106,15 @@ export const orderItemSchema = z.object({
 
 export type OrderItem = z.infer<typeof orderItemSchema>;
 
+export const deliveryDetailsSchema = z.object({
+  customerName: z.string().min(1, "Name is required"),
+  customerNumber: z.string().min(10, "Valid phone number required"),
+  city: z.string().min(1, "City is required"),
+  fullAddress: z.string().min(10, "Full address is required"),
+});
+
+export type DeliveryDetails = z.infer<typeof deliveryDetailsSchema>;
+
 export const orders = pgTable("orders", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   orderNumber: text("order_number").notNull().unique(),
@@ -110,11 +122,13 @@ export const orders = pgTable("orders", {
   customerName: text("customer_name").notNull(),
   customerEmail: text("customer_email").notNull(),
   customerPhone: text("customer_phone"),
+  city: text("city"),
   shippingAddress: text("shipping_address"),
   items: jsonb("items").$type<OrderItem[]>().notNull(),
   subtotal: integer("subtotal").notNull(),
   shipping: integer("shipping").default(0),
   total: integer("total").notNull(),
+  paymentMethod: text("payment_method").default("cod"),
   paymentStatus: text("payment_status").notNull().default("pending"),
   orderStatus: text("order_status").notNull().default("pending"),
   notes: text("notes"),
@@ -127,11 +141,13 @@ export const insertOrderSchema = createInsertSchema(orders).pick({
   customerName: true,
   customerEmail: true,
   customerPhone: true,
+  city: true,
   shippingAddress: true,
   items: true,
   subtotal: true,
   shipping: true,
   total: true,
+  paymentMethod: true,
   paymentStatus: true,
   orderStatus: true,
   notes: true,
