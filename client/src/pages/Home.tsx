@@ -12,8 +12,8 @@ import {
   Smartphone, 
   Zap, 
   Wind, 
-  Battery, 
-  Airpods 
+  Battery,
+  Volume2
 } from "lucide-react";
 
 import smartwatchImg from "@assets/generated_images/premium_smartwatch_product_photo.png";
@@ -117,7 +117,7 @@ const trendingProducts = [
 ];
 
 const categories = [
-  { id: "airpods", name: "AirPods", icon: Airpods, href: "#airpods" },
+  { id: "airpods", name: "AirPods", icon: Volume2, href: "#airpods" },
   { id: "smartwatches", name: "SmartWatches", icon: Watch, href: "#smartwatches" },
   { id: "speakers", name: "Speakers", icon: Speaker, href: "#speakers" },
   { id: "phone-covers", name: "Phone Covers", icon: Smartphone, href: "#phone-covers" },
